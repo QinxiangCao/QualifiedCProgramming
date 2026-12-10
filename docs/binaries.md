@@ -1,8 +1,9 @@
 # QCP 2.2.1 binary installation
 
-Starting with 2.2.0, the GitHub repository and GitHub Releases no longer
-distribute QCP binaries. Download the matching archive from qua.codes using
-the links in the [README](../README.md#download-qcp-binaries). The release's
+QCP binaries are distributed separately from the source repository. For 2.2.1,
+download the matching archive and checksum file from the
+[GitHub Release Assets](https://github.com/QinxiangCao/QualifiedCProgramming/releases/tag/QCP-V2.2.1)
+or from qua.codes using the links in the [README](../README.md#download-qcp-binaries). The release's
 [SHA256SUMS.txt](https://www.qua.codes/downloads/binaries/qcp-v2-2-1/SHA256SUMS.txt)
 contains the SHA256 of each archive. Verify the downloaded archive before
 extracting it, and use the same version of the binaries and Rocq/Lean sources.

@@ -43,8 +43,8 @@ for beginners. WSL complicates Windows/Linux paths and editor tooling.
 
 ## Download QCP Binaries
 
-QCP binaries are distributed separately through **qua.codes**; the GitHub
-repository and GitHub Releases do not include them. Use the **2.2.1** tools
+QCP binaries are available from the [GitHub Release Assets](https://github.com/QinxiangCao/QualifiedCProgramming/releases/tag/QCP-V2.2.1)
+and **qua.codes**. The source repository does not include them. Use the **2.2.1** tools
 with this release's verification libraries and proof files. Binary licensing
 terms are in [LICENSE](LICENSE).
 
